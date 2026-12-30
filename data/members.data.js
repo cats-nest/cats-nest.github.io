@@ -1,6 +1,6 @@
 // 模擬資料：之後可替換為真實來源。img 為頭像、result 為性格測驗結果圖
 window.NEST_DATA = {
-  discordUrl: "https://discord.com",
+  discordUrl: "https://discord.gg/7GKb2qHbgM",
   defaultAvatar: "assets/images/avatar-default.png",
   // 紀念印章（每場活動一枚）
   stamps: [

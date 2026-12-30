@@ -1,6 +1,6 @@
 // 模擬資料：每場活動一筆。link 為完整活動回顧連結；photos 為精選照片（建議 4～6 張）
 window.NEST_DATA = {
-  discordUrl: "https://discord.com",
+  discordUrl: "https://discord.gg/7GKb2qHbgM",
   events: [
     {id:"xmas", date:"2026.12.18", year:2026, title:"龍x貓聖誕節走秀活動",
      intro:"繁中服迎來一週年🎉 龍群與貓群一起辦了一場年終聖誕走秀，大家換上各自的聖誕造型，在聖誕樹旁一起走秀、拍照、互相打氣。",
