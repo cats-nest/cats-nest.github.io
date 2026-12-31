@@ -1,0 +1,141 @@
+/* 貓貓窩 CAT'S NEST — 共用版面外殼（P02-T03）
+   四頁共用手機底部固定分頁、上方行動版 Discord、safe-area 留白與對話框開啟時的背景鎖定。
+   由 Layout.astro 單次載入，沿用 palette.css 語義變數；桌面（>720px）維持既有頂部導覽。 */
+
+:root {
+  --tabbar-height: 60px;
+  --tabbar-safe: env(safe-area-inset-bottom, 0px);
+  --tabbar-total: calc(var(--tabbar-height) + var(--tabbar-safe));
+}
+
+/* 避免對話框開啟、鎖定捲動時桌面捲軸消失造成版面位移 */
+html { scrollbar-gutter: stable; }
+
+/* 桌面：只顯示既有頂部導覽（Discord 在 .site-nav 內），隱藏手機分頁列與行動版 Discord */
+.tabbar,
+.header-discord { display: none; }
+
+.brand b,
+.brand small,
+.site-nav a { white-space: nowrap; }
+
+/* 721–860px 臨界寬度：僅收斂間距，維持桌面版型不溢出 */
+@media (min-width: 721px) and (max-width: 860px) {
+  .nav { gap: 12px; }
+  .site-nav ul { gap: 14px; }
+  .site-nav a { font-size: 14px; letter-spacing: .04em; }
+  .site-nav a.ext { padding: 6px 14px; }
+}
+
+@media (max-width: 720px) {
+  /* 上方不固定：品牌首頁連結與 Discord 隨頁面捲動 */
+  header { position: static; }
+  .nav {
+    height: auto;
+    min-height: 64px;
+    gap: 8px 10px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .brand { min-height: 44px; flex: none; min-width: 0; }
+  .brand b { font-size: 17px; letter-spacing: .1em; }
+  .brand small { font-size: 11px; letter-spacing: .16em; }
+  .site-nav { display: none; }
+
+  .header-discord {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-brand-strong);
+    border-radius: 99px;
+    color: var(--color-brand-strong);
+    font-size: 14px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .header-discord:hover { background: var(--color-brand-strong); color: var(--color-on-brand-strong); }
+
+  /* 底部固定四分頁：等寬、圖示＋文字、觸控目標 ≥44×44、含 safe-area */
+  .tabbar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 0 env(safe-area-inset-right, 0px) var(--tabbar-safe) env(safe-area-inset-left, 0px);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-line);
+    box-shadow: 0 -8px 24px rgba(var(--palette-ink-rgb), .08);
+  }
+  .tabbar ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    min-height: var(--tabbar-height);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tabbar li { display: flex; min-width: 0; }
+  .tabbar .tab {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 2px 7px;
+    color: var(--color-ink);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: .08em;
+    text-align: center;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .tabbar .tab svg { display: block; width: 22px; height: 22px; flex: none; }
+  .tabbar .tab:hover { background: var(--color-tint); }
+  .tabbar .tab:active { background: var(--color-line); }
+  .tabbar .tab.on {
+    background: var(--color-tint);
+    color: var(--color-brand-strong);
+    font-weight: 700;
+  }
+  /* 當頁非顏色單一提示：頂部橫條＋底色＋加粗，並搭配 aria-current="page" */
+  .tabbar .tab.on::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 34px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 0 0 3px 3px;
+    background: var(--color-brand-strong);
+  }
+  .tabbar .tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; border-radius: 10px; }
+
+  /* 底部留白：頁尾、末端按鈕、鍵盤焦點與 toast 不被底欄遮住 */
+  html { scroll-padding-bottom: calc(var(--tabbar-total) + 12px); }
+  footer { padding-bottom: calc(26px + var(--tabbar-total)); }
+  #toast { bottom: calc(14px + var(--tabbar-total)); }
+}
+
+/* 對話框／燈箱開啟時：native dialog 位於 top layer（高於底欄與頁面）；
+   隱藏底欄並鎖定背景捲動，避免背景誤操作與焦點干擾 */
+html:has(dialog[open]) { overflow: hidden; }
+html:has(dialog[open]) .tabbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* 頁面 CSS 的 html{scroll-behavior:smooth} 特異性高於其 reduced-motion 通配 *，於此以同元素選擇器覆蓋 */
+  html { scroll-behavior: auto; }
+  .tabbar .tab { transition: none; }
+}
