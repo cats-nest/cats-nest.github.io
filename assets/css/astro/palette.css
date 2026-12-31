@@ -1,0 +1,46 @@
+/* 貓貓窩 CAT'S NEST — 共用品牌色票（P02-T01）
+   設計來源：設計紀錄 v5.2 §5.1–5.2。四頁與共用元件僅引用下方語義變數；
+   原始色票與透明度通道集中在這裡維護，不新增明暗模式或第三方色彩。 */
+:root {
+  /* 原始品牌色票 */
+  --palette-brand: #877FAE;
+  --palette-ink: #2B2923;
+  --palette-canvas: #F5F3F0;
+  --palette-surface: #FFFFFF;
+  --palette-tint: #F1EDF7;
+  --palette-line: #DED8E9;
+  --palette-purple: #655C92;
+  --palette-berry: #7C1237;
+
+  /* 透明度、陰影與遮罩使用的色版通道 */
+  --palette-brand-rgb: 135, 127, 174;
+  --palette-ink-rgb: 43, 41, 35;
+  --palette-canvas-rgb: 245, 243, 240;
+  --palette-surface-rgb: 255, 255, 255;
+  --palette-line-rgb: 222, 216, 233;
+
+  /* 背景、卡片與邊框 */
+  --color-canvas: var(--palette-canvas);
+  --color-surface: var(--palette-surface);
+  --color-tint: var(--palette-tint);
+  --color-line: var(--palette-line);
+  --color-header-bg: rgba(var(--palette-canvas-rgb), .96);
+
+  /* 文字與深色底 */
+  --color-ink: var(--palette-ink);
+  --color-text-muted: var(--palette-purple);
+  --color-on-dark: var(--palette-surface);
+  --color-on-dark-muted: var(--palette-line);
+
+  /* 品牌、互動與狀態（莓果色僅作保留輔助色，不強制增加裝飾） */
+  --color-brand: var(--palette-brand);
+  --color-brand-strong: var(--palette-purple);
+  --color-on-brand-strong: var(--palette-surface);
+  /* 焦點框使用灰紫品牌色，於 canvas／surface／tint／ink 四種底色皆維持 ≥3:1 */
+  --color-focus: var(--palette-brand);
+  --color-accent-berry: var(--palette-berry);
+  --color-backdrop: rgba(var(--palette-ink-rgb), .45);
+
+  /* 陰影 */
+  --shadow: 0 8px 28px rgba(var(--palette-ink-rgb), .08);
+}
